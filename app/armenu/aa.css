@@ -1,0 +1,127 @@
+body {
+  background: rgb(39,116,174);
+  background: linear-gradient(180deg, rgba(39,116,174,1) 0%, rgba(0,46,93,1) 50%, rgba(0,46,93,1) 100%);
+  background-size: cover;
+}
+
+.custom-container {
+  border: 10px solid transparent;
+  display: flex;
+  height: 100vh;
+  max-width: 90vw;
+  margin: auto;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+
+.left-half {
+  background-color: white;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* Alinear desde el inicio */
+  align-items: center; /* Centrar horizontalmente */
+  padding: 20px;
+  border-radius: 20px;
+  position: relative; /* Permite que los elementos dentro se posicionen relativos a este contenedor */
+}
+
+.logo {
+  max-width: 12%; /* Ajusta el tamaño del logo */
+  height: auto; /* Mantiene la proporción */
+  position: absolute; /* Permite mover el logo en la esquina superior izquierda */
+  top: 20px; /* Espacio desde la parte superior */
+  left: 20px; /* Espacio desde la izquierda */
+}
+
+.primero, .segundo {
+  text-align: center; /* Centrar el texto */
+}
+
+.primero {
+  font-size: 300%;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  margin-top: 30px; /* Añade margen superior para separar del logo */
+}
+
+.segundo {
+  font-size: 200%;
+  font-family: "Poppins", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+  margin-top: 0px; /* Añade margen superior para separar del texto anterior */
+  padding-top: 0px;
+}
+
+.imagen-grid {
+  width: 100%; /* Asegura que cada imagen ocupe todo el espacio de su columna */
+  height: auto; /* Mantiene la proporción de la imagen */
+}
+
+.col1 img{
+  width: 100%;
+  height: auto;
+}
+
+.col1 img:hover{
+    padding: 10px;
+    border-radius: 100px;
+  
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3),
+               0 0 20px rgba(0, 0, 0, 0.2),
+              0 0 30px rgba(0, 0, 0, 0.1);
+    
+}
+
+.col1 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Alinea verticalmente */
+  align-items: center; /* Centra horizontalmente */
+  text-align: center; /* Alinea el texto al centro */
+  height: 100%; /* Asegura que la columna ocupe todo el espacio disponible */
+  margin-bottom: 30px;
+  padding-bottom: 0px;
+}
+
+.col1 p{
+  font-size: 150%;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  margin-top: 0px; /* Añade margen superior para separar del texto anterior */
+  padding-top: 0px;
+
+}
+
+.col2{
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Alinea verticalmente */
+  align-items: center; /* Centra horizontalmente */
+  text-align: center; /* Alinea el texto al centro */
+  height: 100%; /* Asegura que la columna ocupe todo el espacio disponible */
+ 
+}
+
+
+.col2 p{
+  font-size: 120%;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  margin-top: 0px; /* Añade margen superior para separar del texto anterior */
+  padding-top: 0px;
+
+}
+
+.col2 img:hover{
+  padding: 10px;
+  border-radius: 100px;
+
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3),
+             0 0 20px rgba(0, 0, 0, 0.2),
+            0 0 30px rgba(0, 0, 0, 0.1);
+  
+}

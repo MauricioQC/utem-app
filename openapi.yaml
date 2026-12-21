@@ -1,0 +1,779 @@
+openapi: 3.0.3
+info:
+  title: UTEM App API
+  version: 1.0.0
+  description: API de la plataforma web de solicitudes interdepartamentales de la UTEM.
+servers:
+  - url: http://localhost:3000
+    description: Servidor local de desarrollo
+security:
+  - bearerAuth: []
+tags:
+  - name: Autenticación
+    description: Ingreso y registro de usuarios
+  - name: Usuarios
+    description: Consulta y eliminación de usuarios
+  - name: Categorías
+    description: Administración de categorías de solicitudes
+  - name: Solicitudes
+    description: Ciclo de vida de los formularios de solicitud
+paths:
+  /login:
+    post:
+      tags:
+        - Autenticación
+      summary: Ingresar al sistema
+      description: Valida email y contraseña, y devuelve un JWT junto con el rol del usuario.
+      operationId: login
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Ingreso correcto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '401':
+          description: Credenciales inválidas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                message: Usuario incorrecto
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /register:
+    post:
+      tags:
+        - Autenticación
+      summary: Registrar usuario
+      description: Crea un usuario. Requiere rol Administrador. Devuelve el JWT firmado como texto.
+      operationId: register
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: Usuario creado
+          content:
+            text/html:
+              schema:
+                type: string
+              example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        '400':
+          description: Faltan campos obligatorios
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                message: Faltan campos obligatorios
+        '409':
+          description: El correo ya está registrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                message: usuario existe
+        '500':
+          description: Error interno del servidor
+  /users:
+    get:
+      tags:
+        - Usuarios
+      summary: Listar nombres de usuarios
+      description: Devuelve solo el campo nombre de todos los usuarios.
+      operationId: listUsers
+      responses:
+        '200':
+          description: Listado de nombres
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserPublic'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /useru:
+    get:
+      tags:
+        - Usuarios
+      summary: Listar usuarios con correo y rol
+      description: Devuelve nombre, email y role de todos los usuarios.
+      operationId: listUsersDetailed
+      responses:
+        '200':
+          description: Listado detallado
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserListItem'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /infous/{id}:
+    get:
+      tags:
+        - Usuarios
+      summary: Obtener usuario por ID
+      operationId: getUserById
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      responses:
+        '200':
+          description: Usuario encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserListItem'
+        '404':
+          description: Usuario no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                message: Usuario no encontrado
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /delus/{id}:
+    delete:
+      tags:
+        - Usuarios
+      summary: Eliminar usuario
+      description: Elimina físicamente un usuario. Requiere rol Administrador.
+      operationId: deleteUser
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      responses:
+        '200':
+          description: Usuario eliminado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+              example:
+                message: Usuario eliminado correctamente
+        '404':
+          description: Usuario no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /categorias:
+    get:
+      tags:
+        - Categorías
+      summary: Listar categorías
+      operationId: listCategorias
+      responses:
+        '200':
+          description: Listado de categorías
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Categoria'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    post:
+      tags:
+        - Categorías
+      summary: Crear categoría
+      operationId: createCategoria
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoriaInput'
+      responses:
+        '201':
+          description: Categoría creada
+          content:
+            text/html:
+              schema:
+                type: string
+              example: categoria creado!
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /categorias/{id}:
+    parameters:
+      - $ref: '#/components/parameters/CategoriaId'
+    put:
+      tags:
+        - Categorías
+      summary: Reemplazar categoría
+      operationId: updateCategoriaPut
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoriaInput'
+      responses:
+        '204':
+          description: Categoría actualizada, sin contenido de respuesta
+        '404':
+          description: Categoría no encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                message: Categoria no encontrada
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    patch:
+      tags:
+        - Categorías
+      summary: Actualizar categoría parcialmente
+      operationId: updateCategoriaPatch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoriaInput'
+      responses:
+        '204':
+          description: Categoría actualizada, sin contenido de respuesta
+        '404':
+          description: Categoría no encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    delete:
+      tags:
+        - Categorías
+      summary: Eliminar categoría
+      operationId: deleteCategoria
+      responses:
+        '204':
+          description: Categoría eliminada, sin contenido de respuesta
+        '404':
+          description: Categoría no encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /formu:
+    get:
+      tags:
+        - Solicitudes
+      summary: Listar solicitudes recibidas pendientes
+      description: Devuelve las solicitudes pendientes cuyo campo para coincide con el nombre del usuario autenticado.
+      operationId: listReceivedForms
+      responses:
+        '200':
+          description: Solicitudes recibidas pendientes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/FormularioResumen'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /formuu:
+    get:
+      tags:
+        - Solicitudes
+      summary: Listar solicitudes enviadas pendientes
+      description: Devuelve las solicitudes pendientes cuyo campo de coincide con el nombre del usuario autenticado.
+      operationId: listSentForms
+      responses:
+        '200':
+          description: Solicitudes enviadas pendientes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Formulario'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /forhist:
+    get:
+      tags:
+        - Solicitudes
+      summary: Listar historial completo de solicitudes
+      description: Devuelve todas las solicitudes ordenadas por _id descendente. Requiere rol Administrador.
+      operationId: listFormHistory
+      responses:
+        '200':
+          description: Historial completo
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Formulario'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /gol/{id}:
+    get:
+      tags:
+        - Solicitudes
+      summary: Obtener solicitud por ID de MongoDB
+      operationId: getFormById
+      parameters:
+        - $ref: '#/components/parameters/FormId'
+      responses:
+        '200':
+          description: Solicitud encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Formulario'
+        '404':
+          description: Formulario no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                message: Formulario no encontrado
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /bus/{id}:
+    get:
+      tags:
+        - Solicitudes
+      summary: Obtener solicitud por ID corto
+      description: Busca por el campo cortid generado con shortid.
+      operationId: getFormByShortId
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID corto de la solicitud
+          schema:
+            type: string
+          example: yS8kL2mQa
+      responses:
+        '200':
+          description: Solicitud encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Formulario'
+        '404':
+          description: Formulario no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /nformularios:
+    post:
+      tags:
+        - Solicitudes
+      summary: Crear solicitud
+      description: El campo de se toma del usuario autenticado, no del cuerpo de la petición.
+      operationId: createForm
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateFormRequest'
+      responses:
+        '201':
+          description: Solicitud guardada y correo enviado al destinatario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+              example:
+                message: Formulario guardado con éxito
+        '404':
+          description: Usuario destinatario no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                message: Usuario destinatario no encontrado
+        '500':
+          description: Error al guardar el formulario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateFormErrorResponse'
+  /solu/{id}:
+    put:
+      tags:
+        - Solicitudes
+      summary: Marcar solicitud como solucionada
+      description: Permite al destinatario de la solicitud o a un Administrador. Actualiza estado y fechafin, y envía correo al solicitante.
+      operationId: solveForm
+      parameters:
+        - $ref: '#/components/parameters/FormId'
+      responses:
+        '200':
+          description: Solicitud actualizada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+              example:
+                message: Formulario actualizado
+        '403':
+          description: El usuario no está autorizado para solucionar esta solicitud
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                message: No autorizado para solucionar esta solicitud
+        '404':
+          description: Formulario no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error al actualizar la solicitud
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /formu/{id}:
+    delete:
+      tags:
+        - Solicitudes
+      summary: Eliminar solicitud
+      description: Permite al Administrador, al solicitante o al destinatario. Elimina físicamente el documento y envía correo de notificación.
+      operationId: deleteForm
+      parameters:
+        - $ref: '#/components/parameters/FormId'
+      responses:
+        '200':
+          description: Solicitud eliminada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+              example:
+                message: Formulario eliminado correctamente
+        '403':
+          description: El usuario no está autorizado para eliminar esta solicitud
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                message: No autorizado para eliminar esta solicitud
+        '404':
+          description: Formulario no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: 'Pegar el token tal cual, sin el prefijo "Bearer ".'
+  parameters:
+    UserId:
+      name: id
+      in: path
+      required: true
+      description: ID de MongoDB del usuario
+      schema:
+        type: string
+    CategoriaId:
+      name: id
+      in: path
+      required: true
+      description: ID de MongoDB de la categoría
+      schema:
+        type: string
+    FormId:
+      name: id
+      in: path
+      required: true
+      description: ID de MongoDB de la solicitud
+      schema:
+        type: string
+  schemas:
+    LoginRequest:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+          example: usuario@utem.local
+        password:
+          type: string
+          format: password
+          example: '********'
+    LoginResponse:
+      type: object
+      required:
+        - token
+        - role
+      properties:
+        token:
+          type: string
+          description: JWT firmado con HS256
+          example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+        role:
+          type: string
+          example: Adm
+    RegisterRequest:
+      type: object
+      required:
+        - email
+        - password
+        - nombre
+        - role
+      properties:
+        email:
+          type: string
+          format: email
+          example: nuevo@utem.local
+        password:
+          type: string
+          format: password
+          example: '********'
+        nombre:
+          type: string
+          example: Nombre Usuario
+        role:
+          type: string
+          example: Usr
+    UserPublic:
+      type: object
+      properties:
+        _id:
+          type: string
+        nombre:
+          type: string
+    UserListItem:
+      type: object
+      properties:
+        _id:
+          type: string
+        nombre:
+          type: string
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+    ErrorResponse:
+      type: object
+      properties:
+        message:
+          type: string
+    CreateFormErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: Error al guardar el formulario
+        details:
+          type: string
+    Categoria:
+      type: object
+      properties:
+        _id:
+          type: string
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: Depósitos
+    CategoriaInput:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: Depósitos
+    Formulario:
+      type: object
+      properties:
+        _id:
+          type: string
+        cortid:
+          type: string
+          example: yS8kL2mQa
+        de:
+          type: string
+          description: Nombre del usuario solicitante
+        para:
+          type: string
+          description: Nombre del usuario destinatario
+        nombre:
+          type: string
+        desc:
+          type: string
+        categoria:
+          type: string
+        dpts:
+          type: array
+          items:
+            type: string
+        fecha:
+          type: string
+          example: '2026-12-21'
+        fechafin:
+          type: string
+          nullable: true
+        estado:
+          type: string
+          enum:
+            - Pendiente
+            - Solucionado
+    FormularioResumen:
+      type: object
+      properties:
+        _id:
+          type: string
+        cortid:
+          type: string
+        de:
+          type: string
+        para:
+          type: string
+        nombre:
+          type: string
+        categoria:
+          type: string
+        fecha:
+          type: string
+        estado:
+          type: string
+          enum:
+            - Pendiente
+            - Solucionado
+    CreateFormRequest:
+      type: object
+      required:
+        - para
+        - nombre
+        - desc
+        - categoria
+        - dpts
+      properties:
+        para:
+          type: string
+          description: Nombre del usuario destinatario
+        nombre:
+          type: string
+        desc:
+          type: string
+        categoria:
+          type: string
+        dpts:
+          type: array
+          items:
+            type: string

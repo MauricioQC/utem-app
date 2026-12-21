@@ -1,0 +1,117 @@
+
+body {
+    background: rgb(39,116,174);
+    background: linear-gradient(180deg, rgba(39,116,174,1) 0%, rgba(0,46,93,1) 50%, rgba(0,46,93,1) 100%);
+    background-size: cover;
+  }
+  .custom-container {
+    
+    border: 10px solid transparent; /* El borde de 10px del color de fondo */
+    display: flex;
+    height: 100vh;
+    max-width: 90vw;
+    margin: auto;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+   
+  }
+  .lefto {
+    background-color:white;
+    flex: 1; /* Aumenta el tamaño relativo */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+ .lefto img{
+    position: absolute;
+    top: 36px;
+    max-width: 12%;
+    height: auto;
+    right:  80%;
+
+ }
+
+
+ .prime{
+  font-size: 300%;
+  font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+    position: absolute;
+    bottom: 80%;
+ }
+
+ .segundo{
+  font-size: 200%;
+  font-family: "Poppins", sans-serif;
+    font-weight: 300;
+    font-style: normal;
+    position: absolute;
+    bottom: 75%;
+ }
+
+ .cajit{
+  width: 750px;
+  height: 450px;
+  background: rgb(151,150,240);
+  background: linear-gradient(131deg, rgba(151,150,240,1) 0%, rgba(251,199,212,1) 100%);
+  border-radius: 15px;
+  justify-content: flex-start;
+  padding: 20px;
+  padding-top: 10px;
+
+ }
+.uno{
+  width: 90%;
+}
+ .dos{
+  width: 90%;
+  height: 20%;
+  font-size: small;
+  text-align: start;
+  margin-bottom: 10px;
+ }
+
+ .cajit p{
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  margin: 2px;
+  padding: 2px;
+  font-size: 130%;
+ }
+
+
+ .buttono{
+  
+  margin-top: 10px;
+  display: inline-block;
+  outline: none;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  border-radius: 500px;
+  transition-property: background-color,border-color,color,box-shadow,filter;
+  transition-duration: .3s;
+  border: 1px solid transparent;
+  letter-spacing: 2px;
+  min-width: 160px;
+  text-transform: uppercase;
+  white-space: normal;
+  font-weight: 700;
+  text-align: center;
+  padding: 17px 48px;
+  color: #fff;
+  background-color: #011f42;
+  height: 48px;
+
+
+ }
+
+ .buttono:hover{
+  transform: scale(1.04);
+  background-color: #099092;
+}
