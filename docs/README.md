@@ -72,21 +72,11 @@ npm start          # arranca en http://localhost:3000
 ---
 
 
+## 4.Swagger Doc 
+
+Puedes revisar los endpoint en **http://localhost:3000/api-docs**
 
 
-
-| Variable | Propósito |
-|---|---|
-| `MONGODB_URI` | URI de conexión a MongoDB Atlas (usuario + contraseña + cluster) |
-| `PORT` | Puerto del servidor (default 3000) |
-| `JWT_SECRET` | Secreto para firmar/validar tokens JWT (fuerza regenerada en 2026-12-01) |
-| `MAIL_USER` / `MAIL_PASS` | Cuenta Gmail y *app password* usada por nodemailer |
-| `DNS_SERVERS` | DNS que usará Node para resolver Atlas, separados por coma (ver §11) |
-| `ADMIN_EMAIL` / `ADMIN_PASSWORD` / `ADMIN_NOMBRE` | Datos del administrador que crea `npm run seed` |
-
-> ⚠️ **Acceso a los valores:** abrir `.env` con cualquier editor. Si el archivo se pierde, los valores originales quedaban en el histórico de git (no aplica — el proyecto **no tiene git**) y en las credenciales del proveedor (Google Cloud / Atlas).
-
----
 
 ## 5. Modelos de datos (Mongoose → colecciones en la BD `test`)
 
